@@ -16,10 +16,10 @@ class Settings(BaseSettings):
 
     # 服务器配置 - 仅允许 localhost 访问
     HOST: str = "127.0.0.1"
-    PORT: int = 8000
+    PORT: int = 7777
 
     # CORS配置 - 仅允许本地源访问
-    ALLOWED_ORIGINS: List[str] = ["http://localhost:8000", "http://127.0.0.1:8000"]
+    ALLOWED_ORIGINS: List[str] = ["http://localhost:7777", "http://127.0.0.1:7777"]
 
     class Config:
         env_file = ".env"

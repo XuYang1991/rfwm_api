@@ -26,7 +26,7 @@ RUN pip install --upgrade pip && \
 COPY . .
 
 # 暴露端口
-EXPOSE 8000
+EXPOSE 7777
 
 # 启动命令
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "7777"]
