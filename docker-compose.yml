@@ -5,9 +5,11 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+    image: tinyangogogo/rfwm-api:latest
     container_name: rfwm-api
     ports:
-      - "7777:7777"
+      # 仅绑定本机回环，公网流量一律经 Caddy 反代进来
+      - "127.0.0.1:7777:7777"
     environment:
       - PROJECT_NAME=RFWM API
       - VERSION=1.0.0
@@ -15,8 +17,6 @@ services:
       - DEBUG=False
       - HOST=0.0.0.0
       - PORT=7777
-    volumes:
-      - ./app:/app/app
     restart: unless-stopped
     networks:
       - rfwm-network

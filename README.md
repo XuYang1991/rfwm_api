@@ -79,7 +79,7 @@ cp .env.example .env
 
 ```bash
 # 开发模式（支持热重载）
-uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+uvicorn app.main:app --reload --host 0.0.0.0 --port 7777
 
 # 或者直接运行
 python -m app.main
@@ -107,15 +107,15 @@ docker-compose down
 docker build -t rfwm-api .
 
 # 运行容器
-docker run -d -p 8000:8000 --name rfwm-api rfwm-api
+docker run -d -p 7777:7777 --name rfwm-api rfwm-api
 ```
 
 ## API 文档
 
 启动应用后，访问以下地址查看API文档：
 
-- **Swagger UI**: http://localhost:8000/docs
-- **ReDoc**: http://localhost:8000/redoc
+- **Swagger UI**: http://localhost:7777/docs
+- **ReDoc**: http://localhost:7777/redoc
 
 ## API 端点
 
@@ -132,7 +132,7 @@ docker run -d -p 8000:8000 --name rfwm-api rfwm-api
 #### POST 请求示例
 
 ```bash
-curl -X POST "http://localhost:8000/api/market/kline" \
+curl -X POST "http://localhost:7777/api/market/kline" \
   -H "Content-Type: application/json" \
   -d '{
     "name": "1#钨条",
@@ -144,7 +144,7 @@ curl -X POST "http://localhost:8000/api/market/kline" \
 #### GET 请求示例
 
 ```bash
-curl "http://localhost:8000/api/market/kline?name=1%23钨条&type=1&spell=wutiao"
+curl "http://localhost:7777/api/market/kline?name=1%23钨条&type=1&spell=wutiao"
 ```
 
 #### Python 调用示例
@@ -153,7 +153,7 @@ curl "http://localhost:8000/api/market/kline?name=1%23钨条&type=1&spell=wutiao
 import requests
 
 # POST 方式
-url = "http://localhost:8000/api/market/kline"
+url = "http://localhost:7777/api/market/kline"
 payload = {
     "name": "1#钨条",
     "type": 1,
@@ -163,7 +163,7 @@ response = requests.post(url, json=payload)
 print(response.json())
 
 # GET 方式
-url = "http://localhost:8000/api/market/kline"
+url = "http://localhost:7777/api/market/kline"
 params = {
     "name": "1#钨条",
     "type": 1,
@@ -194,7 +194,7 @@ DEBUG=True
 
 # 服务器配置
 HOST=0.0.0.0
-PORT=8000
+PORT=7777
 
 # CORS配置
 # ALLOWED_ORIGINS=http://localhost:3000,http://localhost:8080
